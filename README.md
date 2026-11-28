@@ -28,7 +28,7 @@ The results in the paper were produced with Python 3.13 and the package versions
 | `make_figure1.py`, `make_figure2.py` | Fig. 1 and Fig. 2 |
 | `run_llm.py` | LLM experiment (Section VI) |
 | `analyze_llm.py` | Tables V–VIII of Section VI from the LLM runs |
-| `analyze_llm_extra.py` | Further numbers of Section VI (Table IV, parts of the value, cost by echelon, order timing, buffers with the same reaction index, bullwhip ratios, reasons) |
+| `analyze_llm_extra.py` | Further numbers of Section VI (Table IV, parts of the value, cost by echelon, order timing, buffers with the same reaction index and the paired comparison with them, bullwhip ratios, reasons) |
 | `data/` | Daily port calls (IMF PortWatch) and storm–port pairs (IBTrACS), 2019–2025. Ports are identified by their PortWatch IDs |
 | `docs/parameters.md` | Full parameter set and the target stocks of the order-up-to policy |
 | `docs/port_reference_data.md` | Full method and results of the reference data for the port |
@@ -98,7 +98,7 @@ With the stored responses unzipped, `run_llm.py` reuses every stored answer and 
 | `results/llm/rq3_value.csv`, `tests.csv` | Table VII |
 | `results/llm/regression.csv` | Table VIII |
 | `results/llm/extra_reasons.csv` | Reasons named in Section VI-A |
-| `results/llm/extra_breakdown_toward_suspend.csv`, `extra_timing.csv`, `extra_matched.csv`, `extra_bullwhip_toward_suspend.csv` | Sections VI-C and VI-D, Fig. 2 |
+| `results/llm/extra_breakdown_toward_suspend.csv`, `extra_timing.csv`, `extra_matched.csv`, `extra_matched_paired.csv`, `extra_bullwhip_toward_suspend.csv` | Sections VI-C and VI-D, Fig. 2 |
 | `results/port_reference_data/` | `docs/port_reference_data.md` |
 
 ## Data sources

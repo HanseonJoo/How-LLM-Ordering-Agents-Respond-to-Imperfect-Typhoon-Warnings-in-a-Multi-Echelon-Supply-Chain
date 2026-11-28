@@ -9,7 +9,9 @@
 4. Timing: share of the extra orders of the warning window (days 11–15) placed on days 11 and 12, and orders on days
    16–19 compared with the same suspension without a warning (toward path, whole chain).
 5. Order-up-to buffers with the same reaction index (RI) as each LLM chain, importer only or every echelon, matched by
-   linear interpolation over the buffer size k (steps of 0.01) on the 10 LLM demand paths.
+   linear interpolation over the buffer size k (steps of 0.01) on the 10 LLM demand paths. The same interpolation is
+   applied path by path, and the paired difference (LLM chain minus matched buffer) gets a bootstrap interval and a
+   count of the paths on which the LLM chain does worse (extra_matched_paired.csv).
 6. Mean bullwhip ratio by echelon on the toward-update-and-suspension path.
 7. Share of the reasons written in the warning window that name the typhoon, the port, the suspension or a closure.
 """
@@ -24,6 +26,7 @@ import yaml
 
 from sim.bench import make_policy
 from sim.core import SupplyChainSim, build_scenarios, demand_path
+from sim.metrics import boot_ci
 
 ROOT = Path(__file__).parent
 LLM = ROOT / "results" / "llm"
@@ -137,7 +140,7 @@ def main():
 
     # 5. order-up-to buffers with the same RI
     ev = excess(alld, "bench_ev", "WARN_TOWARD_SUSPEND")
-    rows = []
+    rows, vseed = [], []
     for scope in ("port", "all"):
         for k in K_GRID[scope]:
             bd = bench_daily("b", "base_stock", k, scope, seeds, scs, targets)
@@ -145,7 +148,9 @@ def main():
             V, _, _ = values(c, w)
             ri = (excess(bd, "b", "WARN_TOWARD_SUSPEND") / ev).mean()
             rows.append({"scope": scope, "k": k, "RI": ri, "V": V.mean()})
+            vseed.append({"scope": scope, "RI": ri, **{s: V.loc[s] for s in seeds}})
     grid = pd.DataFrame(rows)
+    vseed = pd.DataFrame(vseed)
     grid.to_csv(LLM / "extra_matched_grid.csv", index=False)
     mt = []
     for m in MODELS:
@@ -160,6 +165,22 @@ def main():
     mt = pd.DataFrame(mt)
     mt.to_csv(LLM / "extra_matched.csv", index=False)
     md += ["## Order-up-to buffers with the same RI (toward path)", mt.round(2).to_markdown(index=False), ""]
+    pr = []
+    for m in MODELS:
+        ri = (excess(alld, m, "WARN_TOWARD_SUSPEND") / ev).mean()
+        c = run[run.model == m].pivot(index="seed", columns="scenario", values="cost")
+        V, _, _ = values(c, w)
+        for scope in ("port", "all"):
+            g = vseed[vseed.scope == scope].groupby("RI")[seeds].mean().sort_index()
+            vb = np.array([np.interp(ri, g.index.values, g[s].values) for s in seeds])
+            diff = V.reindex(seeds).values - vb
+            lo, hi = boot_ci(diff)
+            pr.append({"chain": m, "scope": scope, "diff_mean": diff.mean(), "ci_lo": lo, "ci_hi": hi,
+                       "paths_llm_worse": int((diff < 0).sum())})
+    pr = pd.DataFrame(pr)
+    pr.to_csv(LLM / "extra_matched_paired.csv", index=False)
+    md += ["## LLM chain minus the buffer with the same RI, path by path (toward path RI)",
+           pr.round(2).to_markdown(index=False), ""]
 
     # 6. bullwhip on the toward-update-and-suspension path
     a = alld[alld.scenario == "WARN_TOWARD_SUSPEND"]
