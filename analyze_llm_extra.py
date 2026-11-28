@@ -1,8 +1,8 @@
-"""Further numbers for Sections 6.1–6.4 of the paper that analyze_llm.py does not write out.
+"""Further numbers for Sections VI-A–VI-D of the paper that analyze_llm.py does not write out.
 
   python analyze_llm_extra.py   → results/llm/extra_*.csv and results/llm/EXTRA.md
 
-1. Table 4: cost in normal weather, value of the warning V, and the change in cost from the warning on the path with a
+1. Table IV: cost in normal weather, value of the warning V, and the change in cost from the warning on the path with a
    toward update and a suspension and on the path with an away update after which the port stays open.
 2. Share of each LLM chain's loss that comes from the runs in which the port stays open (false alarms).
 3. Holding and backlog cost by echelon on the toward-update-and-suspension path, with and without the warning.

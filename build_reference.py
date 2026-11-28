@@ -1,4 +1,4 @@
-"""Reference data for the simulator's port-suspension parameters (Section 4.2 and Appendix C).
+"""Reference data for the simulator's port-suspension parameters (Section III-B of the paper; full method in docs/port_reference.md).
 
   python build_reference.py          # → results/calibration/*.csv and a printed summary
 

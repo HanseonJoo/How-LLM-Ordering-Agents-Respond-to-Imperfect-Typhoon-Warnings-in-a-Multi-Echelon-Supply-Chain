@@ -1,4 +1,4 @@
-"""Cost breakdown of the benchmark chains on single scenarios (Section 5.2 of the paper).
+"""Cost breakdown of the benchmark chains on single scenarios (Section V-B of the paper).
 
 Mean over the 1,000 benchmark demand paths of holding and backlog (unit-days and cost) by echelon, for the
 order-up-to chain without a reaction (k = 0) and with an importer-only or every-echelon buffer.
