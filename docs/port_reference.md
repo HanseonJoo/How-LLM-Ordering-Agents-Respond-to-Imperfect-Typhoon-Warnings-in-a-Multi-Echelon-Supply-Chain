@@ -1,6 +1,6 @@
 # Reference data for the port model
 
-This note gives the full method behind the port model of the paper (Appendix C of the paper). The code is `build_reference.py`, and the data are in `data/` and `results/calibration/`. Ports are identified by their IMF PortWatch IDs.
+This note gives the full method behind the port model of the paper. The code is `build_reference.py`, and the data are in `data/` and `results/calibration/`. Ports are identified by their IMF PortWatch IDs.
 
 The simulated port and typhoon are virtual. Their suspension is set from global data, namely the most common start, a three-day length, a severe case close to the 90th percentile, and the median recovery. Section 1 describes the data and the measures taken from them, Section 2 their limits, and Section 3 evidence that authorities suspend before the storm's track is certain.
 
@@ -10,7 +10,7 @@ We paired every typhoon in IBTrACS v04r01 (Knapp et al., 2010; Gahtan et al., 20
 
 What the global data measure. No port publishes suspension times worldwide, so the global analysis measures disruption indirectly, as a fall in the daily number of vessels arriving at a port, which satellite AIS records for every port. Three measures follow from each detected disruption. Its length is the number of consecutive days, around its lowest day, on which calls stay at or below the larger of half the baseline and the port's storm-free 5th percentile. Its lost traffic is the shortfall of calls below the baseline over those days, divided by the baseline, so that it is counted in days of normal traffic. Its catch-up time is the number of days after the disruption until the cumulative excess of calls over the baseline first reaches half of the lost calls, searched over 28 days. Because arrivals are counted by day and ships can skip a port altogether, these measures are coarser than port-authority records. They give a disruption's start to the day and its length in days of lost traffic. The code, the 3,425 storm–port pairs and the daily port calls are released with the simulator (this repository).
 
-Table C1. Share of storm–port pairs with a disruption, 2019–2025.
+Table 1. Share of storm–port pairs with a disruption, 2019–2025.
 
 | Group | Pairs | Disrupted |
 | --- | --- | --- |

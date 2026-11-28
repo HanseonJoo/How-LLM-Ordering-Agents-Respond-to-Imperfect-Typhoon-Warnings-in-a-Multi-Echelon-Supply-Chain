@@ -21,21 +21,23 @@ The results in the paper were produced with Python 3.13 and the package versions
 | `sim/policies.py` | Benchmark policies (order-up-to, human-like heuristic of Sterman 1989, warning buffer Δ = k·p·D·μ) |
 | `sim/llm_agent.py` | Prompt, API clients and response cache of the LLM agents |
 | `sim/bench.py`, `sim/metrics.py` | Grid runs, value of the warning system, bootstrap intervals |
-| `build_reference.py` | Reference data for the port (Appendix C of the paper) |
+| `build_reference.py` | Reference data for the port (`docs/port_reference.md`) |
 | `run_benchmarks.py` | Benchmark runs (Sections V-A–V-C of the paper) |
 | `analyze_benchmark_paths.py` | Holding and backlog by echelon on single scenarios (Section V-B) |
-| `run_sensitivity.py` | Benchmark results under other settings (Section V-D, Appendix D) |
+| `run_sensitivity.py` | Benchmark results under other settings (Section V-D, `docs/sensitivity.md`) |
 | `make_figure1.py`, `make_figure2.py` | Fig. 1 and Fig. 2 |
 | `run_llm.py` | LLM experiment (Section VI) |
 | `analyze_llm.py` | Tables V–VIII of Section VI from the LLM runs |
 | `analyze_llm_extra.py` | Further numbers of Section VI (Table IV, parts of the value, cost by echelon, order timing, buffers with the same reaction index, bullwhip ratios, reasons) |
 | `data/` | Daily port calls (IMF PortWatch) and storm–port pairs (IBTrACS), 2019–2025. Ports are identified by their PortWatch IDs |
-| `docs/port_reference.md` | Full method and results of the reference data for the port (Appendix C of the paper) |
+| `docs/parameters.md` | Full parameter set and the target stocks of the order-up-to policy |
+| `docs/port_reference.md` | Full method and results of the reference data for the port |
+| `docs/sensitivity.md` | Benchmark results under other settings |
 | `results/` | All outputs used in the paper |
 
 ## Reproduce the results
 
-### Reference data for the port (Appendix C)
+### Reference data for the port
 
 ```bash
 python build_reference.py
@@ -43,7 +45,7 @@ python build_reference.py
 
 Output goes to `results/calibration/` and `data/global_closure_cases.csv`.
 
-### Benchmarks (Section V and Appendix D)
+### Benchmarks (Section V)
 
 ```bash
 python run_benchmarks.py           # about 10 minutes on 2 cores
@@ -78,7 +80,7 @@ python analyze_llm.py
 python analyze_llm_extra.py
 ```
 
-With the stored responses unzipped, `run_llm.py` reuses every stored answer and makes no new calls. Without them, it makes 6,640 calls per model (40 days × 6 scenarios × 4 echelons × 10 demand paths, with prefix sharing), 26,560 in all. `calls.jsonl.gz` also contains 225 pilot calls of Claude Sonnet 5.5 with an earlier prompt. Their cache keys differ from those of the final prompt, so they are not used in the paper.
+With the stored responses unzipped, `run_llm.py` reuses every stored answer and makes no new calls. Without them, it makes 6,640 calls per model, 26,560 in all. Without prefix sharing, a model would face 960 decisions per demand path (6 scenarios × 40 days × 4 echelons); with it, it needs 664 calls. All six scenarios share days 0 to 10, the two NONE scenarios also share days 11 to 15, the four WARN scenarios share days 11 to 14, and the two WARN scenarios with the same update share day 15. Each reply may use at most 2,000 output tokens including reasoning, and API errors are retried up to 8 times. `calls.jsonl.gz` also contains 225 pilot calls of Claude Sonnet 5.5 with an earlier prompt. Their cache keys differ from those of the final prompt, so they are not used in the paper.
 
 ## Outputs and the paper
 
@@ -87,7 +89,7 @@ With the stored responses unzipped, `run_llm.py` reuses every stored answer and 
 | `results/benchmarks/validation_bullwhip.csv` | Section V-A |
 | `results/benchmarks/reaction_sweep.csv`, `reaction_sweep_llmpaths.csv` | Fig. 1, Table III, Section V-B |
 | `results/benchmarks/path_breakdown.csv` | Section V-B (cost by echelon on single scenarios) |
-| `results/benchmarks/sensitivity_main.csv` | Section V-D, Table D1 |
+| `results/benchmarks/sensitivity_main.csv` | Section V-D, `docs/sensitivity.md` |
 | `results/benchmarks/sensitivity.csv` | Both policies at k ≤ 1 under some of the same settings (not reported in the paper) |
 | `results/benchmarks/tuned_targets.json` | Target stocks of the order-up-to policy (Section IV-A) |
 | `results/llm/extra_table4.csv` | Table IV and the parts of the value of the warning (Section VI-C) |
@@ -97,7 +99,7 @@ With the stored responses unzipped, `run_llm.py` reuses every stored answer and 
 | `results/llm/regression.csv` | Table VIII |
 | `results/llm/extra_reasons.csv` | Reasons named in Section VI-A |
 | `results/llm/extra_breakdown_toward_suspend.csv`, `extra_timing.csv`, `extra_matched.csv`, `extra_bullwhip_toward_suspend.csv` | Sections VI-C and VI-D, Fig. 2 |
-| `results/calibration/` | Appendix C |
+| `results/calibration/` | `docs/port_reference.md` |
 
 ## Data sources
 
