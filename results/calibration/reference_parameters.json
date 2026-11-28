@@ -1,0 +1,37 @@
+{
+ "global_cases_n": 683,
+ "closure_days": 1.81,
+ "closure_lead_hours": 24.0,
+ "global_lead_share": {
+  "0 h": 0.269,
+  "24 h": 0.41,
+  "48 h": 0.321
+ },
+ "global_duration_median_h": 43.5,
+ "global_duration_hours_deciles": [
+  16.2,
+  21.0,
+  24.0,
+  36.7,
+  40.2,
+  45.0,
+  51.4,
+  60.2,
+  68.2,
+  92.6
+ ],
+ "recovery_multiple_cases": [
+  1.0,
+  1.34,
+  2.0,
+  2.89,
+  4.0,
+  4.0,
+  5.33,
+  7.0,
+  10.0,
+  17.77
+ ],
+ "recovery_n": 488,
+ "recovery_share_made_up_half": 0.7144948755490483
+}

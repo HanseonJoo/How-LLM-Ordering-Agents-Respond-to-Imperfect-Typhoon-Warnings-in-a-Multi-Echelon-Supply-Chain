@@ -1,0 +1,137 @@
+# ============================================================
+# Typhoon warnings × LLM ordering agents — experiment configuration
+# Base supply chain follows Croson & Donohue (2006) / Sarkar & Kumar (2015).
+# One period = one day (intra-Asia short-sea route: factory → import port → importer).
+# ============================================================
+
+chain:
+  roles: ["retailer", "wholesaler", "importer", "factory"]  # index 0..3, importer sits behind the port
+  horizon: 40               # simulated days (Sterman 1989 stopped at about 36 rounds, Croson & Donohue 2006 ran 48;
+                            # 35 days would cut off the late part of a slow-reacting chain's response)
+  told_horizon: 60          # what agents are told (avoids end-game effects, Sterman 1989)
+  order_delay: 2            # order travels 2 days upstream
+  ship_delay: 2             # shipment travels 2 days downstream (factory→importer leg goes through the port)
+  production_delay: 3       # factory production lead time
+  initial_inventory: 12
+  initial_flow: 4           # pipelines start filled with 4 units per slot (equilibrium)
+  holding_cost: 0.5         # per unit per day
+  backlog_cost: 1.0         # per unit per day
+
+demand:                     # i.i.d. discrete uniform, known to agents (Croson & Donohue 2006)
+  low: 0
+  high: 8                   # mean 4
+
+typhoon:
+  landfall_day: 18          # closest approach (landfall) at the start of day 18; a suspension starts lead hours earlier
+  # ---- reference data (python build_reference.py → data/global_closure_cases.csv, results/calibration/; paper App. C) ----
+  # IMF PortWatch daily port calls × IBTrACS storms, 2019–2025: 136 ports in 30 countries, 240 storms, 1,501 storm-port pairs
+  # within 400 km; 683 (46%, 95% interval 39–52%) show a disruption (4.4% false alarms on storm-free days). This supports
+  # the 50% first advisory.
+  # ---- the typical typhoon (main design): medians of the 683 disruptions worldwide ----
+  closure_mode: fixed       # "fixed": every demand path faces the typical typhoon; "empirical": each path draws one of
+                            # the 683 disruptions and one recovery multiple (sensitivity: heterogeneous typhoons)
+  closure_days: 3           # the 90th percentile of the 683 disruptions worldwide (3.2 days; one in four lasts 3 days or more
+                            # in whole days): a severe but common suspension, the stress-test case. The port is suspended
+                            # on days 17, 18 and 19 and reopens at the start of day 20. Also used for the buffer D·μ and the
+                            # advisory text
+  closure_cases_file: "data/global_closure_cases.csv"   # (empirical mode) start and length of each of the 683
+  closure_cases: null       # a list of [lead_h, duration_h] here overrides the file
+  # recovery multiple m (queue of the closure clears in m × closure): PortWatch, 488 disruptions whose lost calls were
+  # half made up within 28 days; m = 2 × (days to make up half) / (days disrupted); deciles (5th, 15th, …, 95th pct).
+  # Median 4 → congestion_cap below. Empirical mode draws one decile per path.
+  recovery_multiple_cases: [1.0, 1.34, 2.0, 2.89, 4.0, 4.0, 5.33, 7.0, 10.0, 17.77]
+  closure_lead_hours: 24    # suspension starts at 00:00 on day 17, the day before landfall: the most common start
+                            # worldwide (41% of the 683 disruptions)
+  decision_lead_hours: 48   # track-error model: the authority decides on the forecast at the start of day 16, before any
+                            # suspension starts
+  decision_lead_days: 2     # the suspend-or-stay-open decision is announced on day L − 2 (day 16); the typical suspension
+                            # starts the next day (empirical mode: 0–48 h before landfall, day 16, 17 or 18)
+  normal_capacity: 12       # units/day cleared on the open part of a day on which a suspension starts mid-day (never
+                            # binding; suspensions start at 00:00 in the main design)
+  near_miss: none           # a disruption is modelled as a full suspension for its lost traffic; no partial stage
+  congestion_cap: 5         # after reopening, the port releases at most 5 units/day (1.25 × mean demand) until its queue
+                            # clears, i.e. m = 4, the global median: the 12 units held during the 3-day suspension clear in
+                            # m × 3 = 12 days at one extra unit a day. cap = μ(1 + 1/m).
+
+warnings:
+  p_early: 0.5              # first advisory (early system only), landfall − early_lead days (day 11)
+  p_high: 0.7               # updated advisory, landfall − update_lead days (day 15): track toward the port. 70% is the level
+                            # at which KMA and JMA state track uncertainty (the 70% probability radius)
+  p_low: 0.3                # updated advisory (day 15): track shifting away; the complement, so the mean stays p_early
+  early_lead: 7             # extended-range advisory (global NWP / AI models); official 5-day products in sensitivity
+  update_lead: 3            # official 72-h forecast stage; the port decides the next day (decision_lead_days)
+  # Calibration: P(upgrade) = (p_early − p_low)/(p_high − p_low); P(hit | upgrade) = p_high; P(hit | downgrade) = p_low.
+  # With no warning system, P(hit) = p_early.
+  late_system: false        # true adds a system with the day-15 update only (no day-11 advisory); off in the main design
+
+benchmarks:
+  seeds: 1000
+  reaction_multipliers: [0, 0.5, 1, 1.5, 2, 3, 4, 6]
+  fine_multipliers: [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4]
+  sensitivity:
+    probabilities: [[0.7, 0.3], [0.8, 0.2], [0.9, 0.1]]
+    early_lead: []
+    multipliers: [0.25, 0.5, 0.75, 1.0]
+
+experiment:                 # LLM experiment
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]   # 10 demand paths (add 10-19 if the intervals are too wide; responses are cached)
+  systems: ["NONE", "WARN"]  # no warning vs warning (day-11 advisory + day-15 update): satellites and global NWP/AI
+                              # guidance flag a typhoon a week or more ahead
+
+llm:
+  temperature: 0.1          # sent only to models with send_temperature: true; none of the four models in the paper
+  max_tokens: 150
+  timeout_s: 120
+  max_retries: 8
+  history_days: 40        # the full record of the run: on day t the agent sees its own days 0 … t−1
+
+# The four models of the paper: two sizes from each of two providers (Jannelli et al., 2025, compared sizes the same way).
+# All run at the provider's default sampling (no temperature sent) with reasoning effort "low".
+# provider: "anthropic" or "openai". Calls: 664 per model and demand path (40 days, 6 scenarios); 6,640 for 10 paths.
+models:
+  - id: "sonnet"
+    provider: "anthropic"
+    model: "claude-sonnet-5-5"
+    api_key_env: "ANTHROPIC_API_KEY"
+    send_temperature: false               # Claude 5.5 models reject temperature
+    effort: "low"                         # adaptive thinking (default) at low effort: the same setting for all four models
+    max_tokens: 2000                      # thinking counts toward max_tokens; room for it plus the one-line reply
+  - id: "opus"
+    provider: "anthropic"
+    model: "claude-opus-5-5"
+    api_key_env: "ANTHROPIC_API_KEY"
+    send_temperature: false
+    effort: "low"                         # Opus 5.5 thinking cannot be turned off; low effort keeps it short
+    max_tokens: 2000
+  - id: "haiku"                           # optional third model (not in the main design; run with --models haiku)
+    optional: true
+    provider: "anthropic"
+    model: "claude-haiku-5-5"
+    api_key_env: "ANTHROPIC_API_KEY"
+    send_temperature: false
+    effort: "low"
+    max_tokens: 2000
+  # OpenAI: two models of one provider that differ in size, as with Sonnet and Opus
+  - id: "gpt-terra"
+    provider: "openai"
+    model: "gpt-6.1-terra"
+    api_key_env: "OPENAI_API_KEY"
+    token_param: "max_completion_tokens"  # reasoning tokens count toward this limit, like Claude's thinking
+    send_temperature: false               # run at the provider's default sampling, as the Claude models
+    effort: "low"                         # reasoning_effort, the same low setting as the Claude models
+    max_tokens: 2000
+  - id: "gpt-sol"
+    provider: "openai"
+    model: "gpt-6.2-sol"
+    api_key_env: "OPENAI_API_KEY"
+    token_param: "max_completion_tokens"
+    send_temperature: false
+    effort: "low"
+    max_tokens: 2000
+#  - id: "open"                            # open-weight model (uncomment and fill in)
+#    provider: "openai"
+#    base_url: "<OpenAI-compatible endpoint, e.g. a hosted or local server>"
+#    model: "<open-weight model id>"
+#    api_key_env: "OPEN_MODEL_API_KEY"
+#    token_param: "max_completion_tokens"   # newer OpenAI models
+#    send_temperature: true

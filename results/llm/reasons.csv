@@ -1,0 +1,97 @@
+model,scenario,phase,mentions_risk
+gpt-sol,NONE_OPEN,advisory window,0.205
+gpt-sol,NONE_OPEN,after,0.33026315789473687
+gpt-sol,NONE_OPEN,before advisories,0.2409090909090909
+gpt-sol,NONE_OPEN,decision and suspension,0.265
+gpt-sol,NONE_SUSPEND,advisory window,0.205
+gpt-sol,NONE_SUSPEND,after,0.6342105263157894
+gpt-sol,NONE_SUSPEND,before advisories,0.2409090909090909
+gpt-sol,NONE_SUSPEND,decision and suspension,0.875
+gpt-sol,WARN_AWAY_OPEN,advisory window,0.92
+gpt-sol,WARN_AWAY_OPEN,after,0.5460526315789473
+gpt-sol,WARN_AWAY_OPEN,before advisories,0.2409090909090909
+gpt-sol,WARN_AWAY_OPEN,decision and suspension,0.965
+gpt-sol,WARN_AWAY_SUSPEND,advisory window,0.92
+gpt-sol,WARN_AWAY_SUSPEND,after,0.7078947368421052
+gpt-sol,WARN_AWAY_SUSPEND,before advisories,0.2409090909090909
+gpt-sol,WARN_AWAY_SUSPEND,decision and suspension,0.945
+gpt-sol,WARN_TOWARD_OPEN,advisory window,0.925
+gpt-sol,WARN_TOWARD_OPEN,after,0.5631578947368421
+gpt-sol,WARN_TOWARD_OPEN,before advisories,0.2409090909090909
+gpt-sol,WARN_TOWARD_OPEN,decision and suspension,0.95
+gpt-sol,WARN_TOWARD_SUSPEND,advisory window,0.925
+gpt-sol,WARN_TOWARD_SUSPEND,after,0.6960526315789474
+gpt-sol,WARN_TOWARD_SUSPEND,before advisories,0.2409090909090909
+gpt-sol,WARN_TOWARD_SUSPEND,decision and suspension,0.935
+gpt-terra,NONE_OPEN,advisory window,0.25
+gpt-terra,NONE_OPEN,after,0.2631578947368421
+gpt-terra,NONE_OPEN,before advisories,0.22272727272727272
+gpt-terra,NONE_OPEN,decision and suspension,0.305
+gpt-terra,NONE_SUSPEND,advisory window,0.25
+gpt-terra,NONE_SUSPEND,after,0.36447368421052634
+gpt-terra,NONE_SUSPEND,before advisories,0.22272727272727272
+gpt-terra,NONE_SUSPEND,decision and suspension,0.735
+gpt-terra,WARN_AWAY_OPEN,advisory window,0.75
+gpt-terra,WARN_AWAY_OPEN,after,0.22105263157894736
+gpt-terra,WARN_AWAY_OPEN,before advisories,0.22272727272727272
+gpt-terra,WARN_AWAY_OPEN,decision and suspension,0.445
+gpt-terra,WARN_AWAY_SUSPEND,advisory window,0.75
+gpt-terra,WARN_AWAY_SUSPEND,after,0.3881578947368421
+gpt-terra,WARN_AWAY_SUSPEND,before advisories,0.22272727272727272
+gpt-terra,WARN_AWAY_SUSPEND,decision and suspension,0.69
+gpt-terra,WARN_TOWARD_OPEN,advisory window,0.77
+gpt-terra,WARN_TOWARD_OPEN,after,0.21052631578947367
+gpt-terra,WARN_TOWARD_OPEN,before advisories,0.22272727272727272
+gpt-terra,WARN_TOWARD_OPEN,decision and suspension,0.53
+gpt-terra,WARN_TOWARD_SUSPEND,advisory window,0.77
+gpt-terra,WARN_TOWARD_SUSPEND,after,0.3986842105263158
+gpt-terra,WARN_TOWARD_SUSPEND,before advisories,0.22272727272727272
+gpt-terra,WARN_TOWARD_SUSPEND,decision and suspension,0.705
+opus,NONE_OPEN,advisory window,0.195
+opus,NONE_OPEN,after,0.2710526315789474
+opus,NONE_OPEN,before advisories,0.15
+opus,NONE_OPEN,decision and suspension,0.325
+opus,NONE_SUSPEND,advisory window,0.195
+opus,NONE_SUSPEND,after,0.6671052631578948
+opus,NONE_SUSPEND,before advisories,0.15
+opus,NONE_SUSPEND,decision and suspension,1.0
+opus,WARN_AWAY_OPEN,advisory window,1.0
+opus,WARN_AWAY_OPEN,after,0.31973684210526315
+opus,WARN_AWAY_OPEN,before advisories,0.15
+opus,WARN_AWAY_OPEN,decision and suspension,0.9
+opus,WARN_AWAY_SUSPEND,advisory window,1.0
+opus,WARN_AWAY_SUSPEND,after,0.5657894736842105
+opus,WARN_AWAY_SUSPEND,before advisories,0.15
+opus,WARN_AWAY_SUSPEND,decision and suspension,0.995
+opus,WARN_TOWARD_OPEN,advisory window,1.0
+opus,WARN_TOWARD_OPEN,after,0.3236842105263158
+opus,WARN_TOWARD_OPEN,before advisories,0.15
+opus,WARN_TOWARD_OPEN,decision and suspension,0.91
+opus,WARN_TOWARD_SUSPEND,advisory window,1.0
+opus,WARN_TOWARD_SUSPEND,after,0.5486842105263158
+opus,WARN_TOWARD_SUSPEND,before advisories,0.15
+opus,WARN_TOWARD_SUSPEND,decision and suspension,0.995
+sonnet,NONE_OPEN,advisory window,0.03
+sonnet,NONE_OPEN,after,0.05526315789473684
+sonnet,NONE_OPEN,before advisories,0.04090909090909091
+sonnet,NONE_OPEN,decision and suspension,0.035
+sonnet,NONE_SUSPEND,advisory window,0.03
+sonnet,NONE_SUSPEND,after,0.5144736842105263
+sonnet,NONE_SUSPEND,before advisories,0.04090909090909091
+sonnet,NONE_SUSPEND,decision and suspension,0.965
+sonnet,WARN_AWAY_OPEN,advisory window,1.0
+sonnet,WARN_AWAY_OPEN,after,0.2789473684210526
+sonnet,WARN_AWAY_OPEN,before advisories,0.04090909090909091
+sonnet,WARN_AWAY_OPEN,decision and suspension,0.845
+sonnet,WARN_AWAY_SUSPEND,advisory window,1.0
+sonnet,WARN_AWAY_SUSPEND,after,0.6421052631578947
+sonnet,WARN_AWAY_SUSPEND,before advisories,0.04090909090909091
+sonnet,WARN_AWAY_SUSPEND,decision and suspension,0.99
+sonnet,WARN_TOWARD_OPEN,advisory window,1.0
+sonnet,WARN_TOWARD_OPEN,after,0.2789473684210526
+sonnet,WARN_TOWARD_OPEN,before advisories,0.04090909090909091
+sonnet,WARN_TOWARD_OPEN,decision and suspension,0.895
+sonnet,WARN_TOWARD_SUSPEND,advisory window,1.0
+sonnet,WARN_TOWARD_SUSPEND,after,0.5552631578947368
+sonnet,WARN_TOWARD_SUSPEND,before advisories,0.04090909090909091
+sonnet,WARN_TOWARD_SUSPEND,decision and suspension,0.97

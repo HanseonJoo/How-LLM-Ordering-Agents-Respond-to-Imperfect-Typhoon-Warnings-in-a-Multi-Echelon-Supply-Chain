@@ -1,0 +1,10 @@
+model,built_under_50pct,orders_after_downgrade,orders_after_upgrade,update_gap,surplus_inventory_after_clear_down,surplus_inventory_after_clear_up
+sonnet,21.9,5.4,11.2,5.8,134.4,142.1
+opus,37.3,1.6,9.5,7.9,138.7,147.1
+gpt-terra,11.5,-0.1,1.0,1.1,54.4,62.7
+gpt-sol,22.7,0.6,3.0,2.4,104.1,105.2
+bench_blind,0.0,0.0,0.0,0.0,0.0,0.0
+bench_ev,12.0,-1.9,2.0,3.9,36.4,46.5
+bench_best,6.0,-1.0,1.0,2.0,18.6,21.7
+bench_human,0.0,0.0,0.0,0.0,0.0,0.0
+bench_human_ev,6.1,1.4,2.5,1.1,37.1,43.3
