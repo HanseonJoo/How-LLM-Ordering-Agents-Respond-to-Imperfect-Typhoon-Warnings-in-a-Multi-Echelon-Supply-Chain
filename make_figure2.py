@@ -25,6 +25,7 @@ OUT = ROOT / "figures" / "fig_daily_toward_suspend.png"
 SERIES = [("gpt-terra", "Terra", "#257de0"), ("gpt-sol", "Sol", "#f47230"), ("opus", "Opus", "#00b894"),
           ("sonnet", "Sonnet", "#f2a600"), ("bench_ev", "Order-up-to, k = 1", "#5f5e5a")]
 INK, MUTED, GRID, BAND = "#1d1d1b", "#5f5e5a", "#e6e4de", "#f1efe9"
+FS = 11  # every text at least the 11 pt body text of the paper; the figure is drawn at its printed width (6 in)
 
 
 def main():
@@ -41,8 +42,8 @@ def main():
     imp["net"] = imp.inventory - imp.backlog
     net = imp.groupby(["model", "day"]).net.mean()
 
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2))
+    plt.rcParams.update({"font.family": ["Carlito", "DejaVu Sans"], "font.size": FS})
+    fig, axes = plt.subplots(1, 2, figsize=(6.0, 3.7))
     days = range(5, 36)
     for ax in axes:
         ax.axvspan(10.5, 15.5, color=BAND, zorder=0)
@@ -51,28 +52,30 @@ def main():
     for m, lab, col in SERIES:
         ls = "--" if m == "bench_ev" else "-"
         ex = orders.loc[(m, "WARN_TOWARD_SUSPEND")] - orders.loc[(m, "NONE_SUSPEND")]
-        axes[0].plot(list(days), [ex.get(t, 0) for t in days], color=col, lw=2, ls=ls, label=lab, zorder=3)
-        axes[1].plot(list(days), [net.loc[(m, t)] for t in days], color=col, lw=2, ls=ls, label=lab, zorder=3)
-    axes[0].set_title("Extra orders of the whole chain (units per day)", loc="left", fontsize=10.5,
+        axes[0].plot(list(days), [ex.get(t, 0) for t in days], color=col, lw=1.5, ls=ls, label=lab, zorder=3)
+        axes[1].plot(list(days), [net.loc[(m, t)] for t in days], color=col, lw=1.5, ls=ls, label=lab, zorder=3)
+    axes[0].set_title("Extra orders of the whole chain\n(units per day)", loc="left", fontsize=FS,
                       fontweight="bold", color=INK)
-    axes[1].set_title("Net stock of the importer (units)", loc="left", fontsize=10.5, fontweight="bold", color=INK)
+    axes[1].set_title("Net stock of the importer\n(units)", loc="left", fontsize=FS, fontweight="bold", color=INK)
     for ax in axes:
         ax.set_xlim(5, 35)
-        ax.set_xticks([5, 11, 15, 17, 20, 25, 30, 35])
+        ax.set_xticks([5, 11, 17, 20, 25, 30, 35])
         ax.grid(axis="y", color=GRID, lw=0.8)
         for s in ("top", "right", "left"):
             ax.spines[s].set_visible(False)
         ax.tick_params(axis="y", length=0, colors=MUTED)
         ax.tick_params(axis="x", colors=MUTED)
-        ax.set_xlabel("Day", color=MUTED)
-    y0 = axes[0].get_ylim()[1]
-    axes[0].text(13, y0 * 0.97, "warning", ha="center", va="top", color=MUTED, fontsize=9)
-    axes[0].text(18, y0 * 0.97, "suspension", ha="center", va="top", color=MUTED, fontsize=9)
+        ax.set_xlabel("Day", color=MUTED, fontsize=FS)
+    lo, hi = axes[0].get_ylim()
+    axes[0].set_ylim(lo, hi + 0.3 * (hi - lo))  # headroom above the lines for the two band labels
+    axes[0].text(10.7, 0.995, "warning", ha="left", va="top", color=MUTED, fontsize=FS, transform=axes[0].get_xaxis_transform())
+    axes[0].text(16.7, 0.905, "suspension", ha="left", va="top", color=MUTED, fontsize=FS, transform=axes[0].get_xaxis_transform())
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, -0.01))
-    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.legend(h, l, loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, -0.01), fontsize=FS,
+               handlelength=1.5, columnspacing=1.0, handletextpad=0.4)
+    fig.tight_layout(rect=(0, 0.08, 1, 1), w_pad=1.0)
     OUT.parent.mkdir(exist_ok=True)
-    fig.savefig(OUT, dpi=200)
+    fig.savefig(OUT, dpi=300)
     print("→", OUT)
     print(orders.unstack("day").round(1).iloc[:, 9:22].to_string())
     print(net.unstack("day").round(1).iloc[:, 9:30].to_string())

@@ -35,7 +35,7 @@ def run_summary(log: list[dict], cfg: dict) -> dict:
 def warning_values(costs: pd.DataFrame, scenarios) -> pd.DataFrame:
     """costs: index = seed, columns = scenario names (chain cost). Returns per-seed expected costs and values.
 
-    V_system = E[cost | no warning system] − E[cost | system], expectations over calibrated paths.
+    V_system = E[cost | no warning system] − E[cost | system], expectations weighted by the scenario probabilities.
     Decomposition (systems with advisories): benefit on hit paths and loss on clear paths, each probability-weighted.
     """
     from .core import impact_of

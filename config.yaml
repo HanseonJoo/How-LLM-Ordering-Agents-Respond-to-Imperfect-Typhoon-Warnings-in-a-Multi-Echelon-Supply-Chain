@@ -23,7 +23,7 @@ demand:                     # i.i.d. discrete uniform, known to agents (Croson &
 
 typhoon:
   landfall_day: 18          # closest approach (landfall) at the start of day 18; a suspension starts lead hours earlier
-  # ---- reference data (python build_reference.py → data/global_closure_cases.csv, results/calibration/; paper App. C) ----
+  # ---- reference data (python build_reference.py → data/global_closure_cases.csv, results/port_reference/; docs/port_reference.md) ----
   # IMF PortWatch daily port calls × IBTrACS storms, 2019–2025: 136 ports in 30 countries, 240 storms, 1,501 storm-port pairs
   # within 400 km; 683 (46%, 95% interval 39–52%) show a disruption (4.4% false alarms on storm-free days). This supports
   # the 50% first advisory.
@@ -60,7 +60,7 @@ warnings:
   p_low: 0.3                # updated advisory (day 15): track shifting away; the complement, so the mean stays p_early
   early_lead: 7             # extended-range advisory (global NWP / AI models); official 5-day products in sensitivity
   update_lead: 3            # official 72-h forecast stage; the port decides the next day (decision_lead_days)
-  # Calibration: P(upgrade) = (p_early − p_low)/(p_high − p_low); P(hit | upgrade) = p_high; P(hit | downgrade) = p_low.
+  # Consistency of the warning probabilities: P(upgrade) = (p_early − p_low)/(p_high − p_low); P(hit | upgrade) = p_high; P(hit | downgrade) = p_low.
   # With no warning system, P(hit) = p_early.
   late_system: false        # true adds a system with the day-15 update only (no day-11 advisory); off in the main design
 

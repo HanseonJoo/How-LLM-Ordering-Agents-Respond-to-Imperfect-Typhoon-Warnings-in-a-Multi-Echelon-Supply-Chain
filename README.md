@@ -43,7 +43,7 @@ The results in the paper were produced with Python 3.13 and the package versions
 python build_reference.py
 ```
 
-Output goes to `results/calibration/` and `data/global_closure_cases.csv`.
+Output goes to `results/port_reference/` and `data/global_closure_cases.csv`.
 
 ### Benchmarks (Section V)
 
@@ -99,7 +99,7 @@ With the stored responses unzipped, `run_llm.py` reuses every stored answer and 
 | `results/llm/regression.csv` | Table VIII |
 | `results/llm/extra_reasons.csv` | Reasons named in Section VI-A |
 | `results/llm/extra_breakdown_toward_suspend.csv`, `extra_timing.csv`, `extra_matched.csv`, `extra_bullwhip_toward_suspend.csv` | Sections VI-C and VI-D, Fig. 2 |
-| `results/calibration/` | `docs/port_reference.md` |
+| `results/port_reference/` | `docs/port_reference.md` |
 
 ## Data sources
 
