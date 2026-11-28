@@ -21,7 +21,7 @@ The results in the paper were produced with Python 3.13 and the package versions
 | `sim/policies.py` | Benchmark policies (order-up-to, human-like heuristic of Sterman 1989, warning buffer Δ = k·p·D·μ) |
 | `sim/llm_agent.py` | Prompt, API clients and response cache of the LLM agents |
 | `sim/bench.py`, `sim/metrics.py` | Grid runs, value of the warning system, bootstrap intervals |
-| `build_reference.py` | Reference data for the port (`docs/port_reference.md`) |
+| `build_reference.py` | Reference data for the port (`docs/port_reference_data.md`) |
 | `run_benchmarks.py` | Benchmark runs (Sections V-A–V-C of the paper) |
 | `analyze_benchmark_paths.py` | Holding and backlog by echelon on single scenarios (Section V-B) |
 | `run_sensitivity.py` | Benchmark results under other settings (Section V-D, `docs/sensitivity.md`) |
@@ -31,7 +31,7 @@ The results in the paper were produced with Python 3.13 and the package versions
 | `analyze_llm_extra.py` | Further numbers of Section VI (Table IV, parts of the value, cost by echelon, order timing, buffers with the same reaction index, bullwhip ratios, reasons) |
 | `data/` | Daily port calls (IMF PortWatch) and storm–port pairs (IBTrACS), 2019–2025. Ports are identified by their PortWatch IDs |
 | `docs/parameters.md` | Full parameter set and the target stocks of the order-up-to policy |
-| `docs/port_reference.md` | Full method and results of the reference data for the port |
+| `docs/port_reference_data.md` | Full method and results of the reference data for the port |
 | `docs/sensitivity.md` | Benchmark results under other settings |
 | `results/` | All outputs used in the paper |
 
@@ -43,7 +43,7 @@ The results in the paper were produced with Python 3.13 and the package versions
 python build_reference.py
 ```
 
-Output goes to `results/port_reference/` and `data/global_closure_cases.csv`.
+Output goes to `results/port_reference_data/` and `data/global_closure_cases.csv`.
 
 ### Benchmarks (Section V)
 
@@ -99,7 +99,7 @@ With the stored responses unzipped, `run_llm.py` reuses every stored answer and 
 | `results/llm/regression.csv` | Table VIII |
 | `results/llm/extra_reasons.csv` | Reasons named in Section VI-A |
 | `results/llm/extra_breakdown_toward_suspend.csv`, `extra_timing.csv`, `extra_matched.csv`, `extra_bullwhip_toward_suspend.csv` | Sections VI-C and VI-D, Fig. 2 |
-| `results/port_reference/` | `docs/port_reference.md` |
+| `results/port_reference_data/` | `docs/port_reference_data.md` |
 
 ## Data sources
 

@@ -12,7 +12,7 @@ Table 1. Full parameter set.
 | Chain | Costs | Holding 0.5 and backlog 1.0 per unit per day |
 | Chain | Horizon | 40 days simulated; agents are told about 60 |
 | Demand | Distribution | Independent uniform whole numbers from 0 to 8 per day, known to the agents |
-| Typhoon | Suspension | Full suspension of vessel movements and cargo handling from 00:00 on day 17, the day before landfall (start of day 18), for three days, a severe case close to the 90th percentile of lost traffic in 683 disruptions worldwide (3.2 days) (see `docs/port_reference.md`); reopening on day 20 |
+| Typhoon | Suspension | Full suspension of vessel movements and cargo handling from 00:00 on day 17, the day before landfall (start of day 18), for three days, a severe case close to the 90th percentile of lost traffic in 683 disruptions worldwide (3.2 days) (see `docs/port_reference_data.md`); reopening on day 20 |
 | Typhoon | Release after reopening | At most μ(1 + 1/m) units a day until the port queue clears, with recovery multiple m = 4, the median of 488 disruptions worldwide, which gives 5 units a day |
 | Warnings | NONE | No warning; P(suspension) = 0.5; a suspension is announced on day 16 in both systems, and a decision to stay open is announced only under WARN |
 | Warnings | WARN | 50% on day 11, then 70% (toward) or 30% (away) on day 15, each with probability 0.5 |

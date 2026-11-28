@@ -1,13 +1,13 @@
-"""Reference data for the simulator's port-suspension parameters (Section III-B of the paper; full method in docs/port_reference.md).
+"""Reference data for the simulator's port-suspension parameters (Section III-B of the paper; full method in docs/port_reference_data.md).
 
-  python build_reference.py          # → results/port_reference/*.csv and a printed summary
+  python build_reference.py          # → results/port_reference_data/*.csv and a printed summary
 
 Inputs (data/):
   global_pairs.csv         IBTrACS v04r01 tropical cyclones (>= 34 kt), Feb 2019 - Sep 2026, paired with every IMF
                            PortWatch port within 400 km of the track (closest approach, 34-kt wind radius)
   global_portcalls.csv     IMF PortWatch daily port calls (satellite AIS) for those ports
 
-Output: results/port_reference/ (pair metrics, port null distributions, reference_parameters.json) and
+Output: results/port_reference_data/ (pair metrics, port null distributions, reference_parameters.json) and
 data/global_closure_cases.csv, the 683 disruptions the simulator draws from.
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ import pandas as pd
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
-OUT = ROOT / "results" / "port_reference"
+OUT = ROOT / "results" / "port_reference_data"
 
 
 def logit_fit(x: np.ndarray, y: np.ndarray):

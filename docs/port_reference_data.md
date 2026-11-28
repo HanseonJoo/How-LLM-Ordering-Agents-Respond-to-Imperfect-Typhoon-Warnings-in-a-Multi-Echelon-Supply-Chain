@@ -1,6 +1,6 @@
 # Reference data for the port model
 
-This note gives the full method behind the port model of the paper. The code is `build_reference.py`, and the data are in `data/` and `results/port_reference/`. Ports are identified by their IMF PortWatch IDs.
+This note gives the full method behind the port model of the paper. The code is `build_reference.py`, and the data are in `data/` and `results/port_reference_data/`. Ports are identified by their IMF PortWatch IDs.
 
 The simulated port and typhoon are virtual. Their suspension is set from global data, namely the most common start, a three-day length, a severe case close to the 90th percentile, and the median recovery. Section 1 describes the data and the measures taken from them, Section 2 their limits, and Section 3 evidence that authorities suspend before the storm's track is certain.
 

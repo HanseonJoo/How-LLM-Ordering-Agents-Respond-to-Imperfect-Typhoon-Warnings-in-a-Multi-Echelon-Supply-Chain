@@ -23,7 +23,7 @@ demand:                     # i.i.d. discrete uniform, known to agents (Croson &
 
 typhoon:
   landfall_day: 18          # closest approach (landfall) at the start of day 18; a suspension starts lead hours earlier
-  # ---- reference data (python build_reference.py → data/global_closure_cases.csv, results/port_reference/; docs/port_reference.md) ----
+  # ---- reference data (python build_reference.py → data/global_closure_cases.csv, results/port_reference_data/; docs/port_reference_data.md) ----
   # IMF PortWatch daily port calls × IBTrACS storms, 2019–2025: 136 ports in 30 countries, 240 storms, 1,501 storm-port pairs
   # within 400 km; 683 (46%, 95% interval 39–52%) show a disruption (4.4% false alarms on storm-free days). This supports
   # the 50% first advisory.
