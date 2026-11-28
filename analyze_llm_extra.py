@@ -10,8 +10,8 @@
    16–19 compared with the same suspension without a warning (toward path, whole chain).
 5. Order-up-to buffers with the same reaction index (RI) as each LLM chain, importer only or every echelon, matched by
    linear interpolation over the buffer size k (steps of 0.01) on the 10 LLM demand paths. The same interpolation is
-   applied path by path, and the paired difference (LLM chain minus matched buffer) gets a bootstrap interval and a
-   count of the paths on which the LLM chain does worse (extra_matched_paired.csv).
+   applied path by path to count the paths on which the LLM chain does worse than the matched buffer
+   (extra_matched_paired.csv).
 6. Mean bullwhip ratio by echelon on the toward-update-and-suspension path.
 7. Share of the reasons written in the warning window that name the typhoon, the port, the suspension or a closure.
 """
@@ -26,7 +26,6 @@ import yaml
 
 from sim.bench import make_policy
 from sim.core import SupplyChainSim, build_scenarios, demand_path
-from sim.metrics import boot_ci
 
 ROOT = Path(__file__).parent
 LLM = ROOT / "results" / "llm"
@@ -174,9 +173,7 @@ def main():
             g = vseed[vseed.scope == scope].groupby("RI")[seeds].mean().sort_index()
             vb = np.array([np.interp(ri, g.index.values, g[s].values) for s in seeds])
             diff = V.reindex(seeds).values - vb
-            lo, hi = boot_ci(diff)
-            pr.append({"chain": m, "scope": scope, "diff_mean": diff.mean(), "ci_lo": lo, "ci_hi": hi,
-                       "paths_llm_worse": int((diff < 0).sum())})
+            pr.append({"chain": m, "scope": scope, "diff_mean": diff.mean(), "paths_llm_worse": int((diff < 0).sum())})
     pr = pd.DataFrame(pr)
     pr.to_csv(LLM / "extra_matched_paired.csv", index=False)
     md += ["## LLM chain minus the buffer with the same RI, path by path (toward path RI)",

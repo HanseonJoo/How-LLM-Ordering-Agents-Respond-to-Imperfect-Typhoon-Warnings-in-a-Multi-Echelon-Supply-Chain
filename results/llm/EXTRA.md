@@ -40,16 +40,16 @@
 | sonnet    | 2.36 | -169.37 |           -36.67 |          -23.04 |
 
 ## LLM chain minus the buffer with the same RI, path by path (toward path RI)
-| chain     | scope   |   diff_mean |   ci_lo |   ci_hi |   paths_llm_worse |
-|:----------|:--------|------------:|--------:|--------:|------------------:|
-| gpt-terra | port    |      -20.68 |  -50.88 |    6.1  |                 6 |
-| gpt-terra | all     |      -12.21 |  -41    |   12.49 |                 5 |
-| gpt-sol   | port    |       -8.26 |  -32.77 |   13.51 |                 5 |
-| gpt-sol   | all     |      -12.88 |  -36.05 |   10.04 |                 7 |
-| opus      | port    |       10.75 |  -31.35 |   44.42 |                 2 |
-| opus      | all     |      -19.73 |  -55.42 |   11.55 |                 6 |
-| sonnet    | port    |     -132.71 | -189.88 |  -86.78 |                10 |
-| sonnet    | all     |     -146.33 | -190.43 | -108.33 |                10 |
+| chain     | scope   |   diff_mean |   paths_llm_worse |
+|:----------|:--------|------------:|------------------:|
+| gpt-terra | port    |      -20.68 |                 6 |
+| gpt-terra | all     |      -12.21 |                 5 |
+| gpt-sol   | port    |       -8.26 |                 5 |
+| gpt-sol   | all     |      -12.88 |                 7 |
+| opus      | port    |       10.75 |                 2 |
+| opus      | all     |      -19.73 |                 6 |
+| sonnet    | port    |     -132.71 |                10 |
+| sonnet    | all     |     -146.33 |                10 |
 
 ## Mean bullwhip ratio, toward update and suspension
 | model          |    0 |    1 |    2 |    3 |
