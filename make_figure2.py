@@ -24,7 +24,7 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "figures" / "fig_daily_toward_suspend.png"
 SERIES = [("gpt-terra", "Terra", "#257de0"), ("gpt-sol", "Sol", "#f47230"), ("opus", "Opus", "#00b894"),
           ("sonnet", "Sonnet", "#f2a600"), ("bench_ev", "Order-up-to, k = 1", "#5f5e5a")]
-INK, MUTED, GRID, BAND = "#1d1d1b", "#5f5e5a", "#e6e4de", "#f1efe9"
+INK, MUTED, GRID = "#1d1d1b", "#5f5e5a", "#e6e4de"
 FS = 11  # every text at least the 11 pt body text of the paper; the figure is drawn at its printed width (6 in)
 
 
@@ -46,8 +46,6 @@ def main():
     fig, axes = plt.subplots(1, 2, figsize=(6.0, 3.7))
     days = range(5, 36)
     for ax in axes:
-        ax.axvspan(10.5, 15.5, color=BAND, zorder=0)
-        ax.axvspan(16.5, 19.5, color="#e3e0d8", zorder=0)
         ax.axhline(0, color="#b9b6ad", lw=1, zorder=1)
     for m, lab, col in SERIES:
         ls = "--" if m == "bench_ev" else "-"
@@ -66,10 +64,6 @@ def main():
         ax.tick_params(axis="y", length=0, colors=MUTED)
         ax.tick_params(axis="x", colors=MUTED)
         ax.set_xlabel("Day", color=MUTED, fontsize=FS)
-    lo, hi = axes[0].get_ylim()
-    axes[0].set_ylim(lo, hi + 0.3 * (hi - lo))  # headroom above the lines for the two band labels
-    axes[0].text(10.7, 0.995, "warning", ha="left", va="top", color=MUTED, fontsize=FS, transform=axes[0].get_xaxis_transform())
-    axes[0].text(16.7, 0.905, "suspension", ha="left", va="top", color=MUTED, fontsize=FS, transform=axes[0].get_xaxis_transform())
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, -0.01), fontsize=FS,
                handlelength=1.5, columnspacing=1.0, handletextpad=0.4)
