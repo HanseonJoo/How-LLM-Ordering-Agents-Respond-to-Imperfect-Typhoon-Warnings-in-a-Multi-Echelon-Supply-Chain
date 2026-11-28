@@ -52,7 +52,7 @@ def main():
         ex = orders.loc[(m, "WARN_TOWARD_SUSPEND")] - orders.loc[(m, "NONE_SUSPEND")]
         axes[0].plot(list(days), [ex.get(t, 0) for t in days], color=col, lw=1.5, ls=ls, label=lab, zorder=3)
         axes[1].plot(list(days), [net.loc[(m, t)] for t in days], color=col, lw=1.5, ls=ls, label=lab, zorder=3)
-    axes[0].set_title("Extra orders of the whole chain\n(units per day)", loc="left", fontsize=FS,
+    axes[0].set_title("Chain orders, warning minus\nno warning (units per day)", loc="left", fontsize=FS,
                       fontweight="bold", color=INK)
     axes[1].set_title("Net stock of the importer\n(units)", loc="left", fontsize=FS, fontweight="bold", color=INK)
     for ax in axes:
